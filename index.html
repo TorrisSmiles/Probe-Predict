@@ -310,7 +310,7 @@ const DK='pp-data';let DB={obs:[],days:[]};try{DB=Object.assign(DB,JSON.parse(lo
 const saveDB=()=>{try{localStorage.setItem(DK,JSON.stringify(DB))}catch(e){}};
 const U=()=>UNITS[$('unit').value],fmt=m=>Math.round(m*U()[1])+' '+U()[0],MI=.28/1609.344;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const SHAPES=['Wedge','Stovepipe','Drillbit','Bowl','Other'];
+const SHAPES=['Wedge','Stovepipe','Drillbit','Bowl','Cone','Other'];
 const pct=p=>p<.01?'<1%':Math.round(p*100)+'%';
 const chRows=ch=>ch.map(([t,p])=>`<div class="bar hv"><span>${fmt(t)}+</span><span class="t"><i style="width:${Math.max(2,p*100)}%"></i></span><b>${pct(p)}</b></div>`).join('');
 const oLine=o=>`${o.mph!=null?fmt(o.mph):'—'} · ${(o.studs*MI).toFixed(2)} mi · width ${o.width??'—'} · ${o.shape||'no shape'}`;
