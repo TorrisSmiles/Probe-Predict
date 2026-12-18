@@ -148,7 +148,7 @@ html.frozen *,html.frozen *::before,html.frozen *::after{animation-play-state:pa
   <button class="alt mute hv" id="mute" aria-label="Mute all sound">🔊</button>
   </div>
 </header>
-<nav id="nav"><button class="hv" data-p="home"><span class="nn">01</span>Analyzer</button><button class="hv" data-p="calib"><span class="nn">02</span>Calibration</button><button class="hv" data-p="saves"><span class="nn">03</span>Saved Days</button><button class="hv" data-p="acc"><span class="nn">04</span>Accuracy</button><button class="hv" data-p="whatif"><span class="nn">05</span>What-if</button><button class="hv" data-p="settings"><span class="nn">06</span>Settings</button><button class="hv" data-p="credits"><span class="nn">07</span>Credits</button></nav>
+<nav id="nav"><button class="hv" data-p="home"><span class="nn">01</span>Analyzer</button><button class="hv" data-p="calib"><span class="nn">02</span>Calibration</button><button class="hv" data-p="saves"><span class="nn">03</span>Saved Days</button><button class="hv" data-p="acc"><span class="nn">04</span>Accuracy</button><button class="hv" data-p="whatif"><span class="nn">05</span>What-if</button><button class="hv" data-p="settings"><span class="nn">06</span>Settings</button><button class="hv" data-p="credits"><span class="nn">07</span>Credits</button><button class="hv" data-p="shelters"><span class="nn">08</span>Shelters</button></nav>
 <main id="p-settings" class="page" hidden><section class="card" id="settings">
  <h2>Sound settings</h2>
  <div class="fields">
@@ -161,9 +161,9 @@ html.frozen *,html.frozen *::before,html.frozen *::after{animation-play-state:pa
 </section><div class="card" style="margin-top:16px"><h2>About</h2><p class="note" style="margin:0">Probe Predict web v1.2.3. A custom game comparison tool, not an official Helicity formula or a real forecast. Your observations and saved days stay on this device only.</p></div></main>
 <main id="p-credits" class="page" hidden><div class="grid">
 <section class="card"><h2>Team</h2>
-<div class="item"><div>Developers<small>TorrisSmiles &middot; nullpointer_sy</small></div></div>
+<div class="item"><div>Developers<small>vortex.dev &middot; nullpointer_sy</small></div></div>
 <div class="item"><div>Testers<small>gtg.scanner &middot; ef5orfail &middot; probe_glitch</small></div></div>
-<div class="item"><div>Coders<small>stackoverflowed &middot; funnelcake.js &middot; byte_cyclone &middot; kernelpanik &middot; MR_SMART</small></div></div>
+<div class="item"><div>Coders<small>stackoverflowed &middot; funnelcake.js &middot; byte_cyclone &middot; kernelpanik &middot; 322mph_dreamer</small></div></div>
 </section>
 <section class="card"><h2>Credits</h2>
 <div class="item"><div>Lobby music<small>“Mice on Venus” by C418, from Minecraft. Piano version from Torby Brand’s Synthesia tutorial.</small></div></div>
@@ -196,7 +196,7 @@ html.frozen *,html.frozen *::before,html.frozen *::after{animation-play-state:pa
   <p class="note">Custom game comparison tool, not an official Helicity formula or a real forecast. The MPH labels are game-style labels.</p>
  </section>
 </div></main>
-<main id="p-calib" class="page" hidden></main><main id="p-saves" class="page" hidden></main><main id="p-acc" class="page" hidden></main><main id="p-whatif" class="page" hidden></main>
+<main id="p-calib" class="page" hidden></main><main id="p-saves" class="page" hidden></main><main id="p-acc" class="page" hidden></main><main id="p-whatif" class="page" hidden></main><main id="p-shelters" class="page" hidden></main>
 </div>
 <script>
 const DATA=[[4348,42,211,167],[3193,45,165,200],[6408,26,166,167],[6035,24,170,194],[6777,44,206,188],[3327,45,180,135],[4843,48,201,257],[5486,27,239,203],[6558,40,217,196],[5310,37,255,242],[6296,27,214,238],[6585,41,225,204],[6064,22,148,192],[5219,37,312,229],[5232,48,181,170],[3079,27,204,187],[6502,34,238,254],[4694,34,216,197],[5874,33,229,155],[4961,27,181,177],[4287,48,155,144],[4812,22,181,202],[6465,31,198,180],[5128,35,189,209],[4599,34,211,188],[6262,27,207,170],[5333,42,211,201],[3364,34,161,164],[2785,45,217,200],[5156,34,177,177],[5021,39,323,233],[3050,46,193,211],[5658,39,199,207],[4708,48,237,220],[4179,26,227,219],[6424,25,159,153],[6964,30,206,163],[4715,43,206,168],[4644,35,191,225],[5152,30,177,177],[3502,50,201,179],[3170,44,184,219],[5445,54,189,220],[5495,26,256,180],[5317,26,242,240],[4377,46,224,254],[4173,42,263,240],[6406,40,282,220],[5843,27,169,161],[6068,52,283,243],[5068,39,193,193],[5986,37,218,224],[5996,47,250,239],[4681,51,206,206],[5586,42,176,185],[6196,47,184,196],[5465,51,325,274],[5795,39,238,205],[6017,32,224,244],[5279,51,185,196],[4724,43,243,233],[5427,33,208,191],[6245,26,231,202],[5170,29,264,200],[5049,38,275,260],[6876,31,216,210],[5505,33,238,210],[4892,21,176,161],[3418,22,182,172],[6654,28,252,218],[6444,40,242,210],[6418,39,206,216],[6362,42,212,214],[5854,50,225,232],[6658,44,208,172],[6853,42,337,278],[6099,50,307,223],[6677,31,186,194],[4246,42,221,200],[7000,20,228,225],[6317,50,243,252],[6013,38,200,189],[4688,33,213,178],[6243,37,232,195],[6269,38,252,215],[6874,40,261,202],[4819,33,251,240],[6838,45,260,198],[6039,49,198,211],[5918,28,178,205],[6819,36,213,193],[6539,44,194,185],[4629,44,214,179],[5561,45,262,197],[6106,47,233,242],[6080,40,185,171],[6406,48,252,215],[4309,37,194,203],[6777,40,219,184],[6357,45,224,233],[5534,49,278,235],[6704,46,195,219],[6644,46,209,221],[6827,38,231,211],[6207,36,247,225],[4206,46,210,219],[6949,49,255,229],[5032,39,245,274],[5713,47,285,252],[5028,36,265,238],[6660,51,243,226],[6857,32,237,190],[6225,46,225,218],[4480,44,197,204],[6984,32,181,190],[4401,49,248,189],[6298,41,253,221],[6725,28,195,175],[6605,30,162,198],[5694,48,206,239],[6626,47,244,203],[4930,44,231,233],[6099,44,262,278],[6087,44,220,232],[6599,37,218,208],[5293,40,225,196],[5768,36,265,223],[5355,50,197,224],[6974,27,210,187],[5913,42,235,218],[6853,54,256,243],[6647,52,277,271],[5229,47,257,223],[4742,42,273,254],[4930,41,217,187],[5288,45,225,201],[6825,50,226,231],[6902,41,253,253],[6974,24,170,167],[6501,33,185,187],[4557,48,235,226],[6935,46,236,235],[6490,27,203,206],[5273,45,224,206],[6721,43,213,227],[5618,34,209,203],[5219,42,314,262],[3999,53,301,258],[6440,50,168,195],[6002,51,177,195],[6542,52,222,231],[5586,45,219,251],[4333,52,251,221],[6555,30,224,190],[4891,50,237,268],[6503,46,245,270],[6214,33,260,240],[6242,39,252,264],[4165,47,255,253],[3605,51,265,220],[5059,36,330,246],[6409,47,279,229],[5062,41,283,255],[4863,47,266,242],[5820,53,223,242],[6711,39,201,191],[6809,40,210,199],[4718,46,219,231],[6202,31,221,201],[6365,42,230,221],[5119,45,266,221],[4743,44,290,253],[6804,36,200,187],[3963,52,235,270],[6138,53,202,242],[4612,44,238,234],[4478,30,249,210],[5606,30,245,199],[4119,44,198,216],[5481,45,215,182],[6206,42,264,238],[4656,45,260,236],[6857,42,231,221],[6975,45,303,240],[4701,31,257,234],[5104,48,213,207],[6444,39,243,221],[5157,50,245,237],[6543,33,245,239],[6886,51,178,213],[6397,41,283,230],[6511,49,309,270],[6018,46,241,222],[4644,42,243,252],[6792,54,263,225],[4399,39,315,276],[6977,31,257,224],[5562,49,260,255],[6984,50,220,212],[5502,43,262,263],[6959,43,243,211],[5982,43,293,234],[5653,40,285,199],[6724,44,243,233],[5330,38,221,199],[6623,46,221,231],[5897,53,243,235],[6423,40,270,233],[6451,41,201,182],[6318,53,240,243],[5184,48,275,237],[6436,36,245,207],[5921,42,293,236],[6449,45,258,214],[5677,36,226,218],[6828,47,248,237],[6699,45,255,193],[5529,51,234,226],[6819,37,225,211],[5690,40,228,225],[6900,51,256,231],[6646,49,241,238],[4638,49,226,183],[5690,36,250,251],[6993,42,204,213],[5928,41,203,217],[5944,45,206,200],[5049,35,191,190],[6694,49,257,223],[6351,44,302,234],[6824,54,242,246],[6296,44,246,238],[6670,46,244,238],[6352,39,200,210],[6386,45,206,207],[6560,51,221,235],[4368,47,175,182],[6792,53,269,237],[5449,48,212,197],[6105,46,258,250],[6989,50,262,255],[6292,41,252,255],[6072,50,210,207],[6042,49,223,201],[6036,46,228,215],[6539,49,228,208],[6136,45,225,205],[6658,36,254,218],[5781,53,177,207],[6058,47,285,223],[6859,51,241,208],[6949,38,239,213],[6745,50,244,242],[6966,50,280,248],[6838,51,250,227],[6792,41,269,234],[6854,45,273,250],[6758,44,205,223],[6123,53,264,239],[6111,45,272,261],[6299,49,289,237],[6998,50,280,261],[6937,52,265,241],[6993,50,225,211],[6689,46,225,231],[6636,51,281,211],[5840,39,270,250],[6567,43,260,248]];
@@ -237,7 +237,7 @@ const b=[...Array(k)].map((_,i)=>X.reduce((s,r,n)=>s+r[i]*y[n],0));const w=solve
 const resid=X.map((r,n)=>y[n]-r.reduce((s,x,i)=>s+w[i]*x,0)),xs=X.map(r=>r[1]);
 return{w,resid,xmin:Math.min(...xs),xmax:Math.max(...xs)}}
 function fit(g){return fits[g]||(fits[g]=fitRows(DATA,g))}
-function storm(cape,shear,gtg){const f=fit(gtg!=null),x=Math.min(Math.max(sx(cape,shear),f.xmin),f.xmax);let p=f.w[0]+f.w[1]*x;
+function storm(cape,shear,gtg){const f=fit(gtg!=null),x=Math.max(sx(cape,shear),f.xmin);let p=f.w[0]+f.w[1]*x;
 if(f.w.length>2&&gtg!=null)p+=f.w[2]*Math.min(Math.max((gtg-GM)/GS,-3),3);
 const n=f.resid.length;return{est:p,chances:BIG.map(t=>[t,(f.resid.filter(r=>p+r>=t).length+.5)/(n+1)])}}
 const part=(f,v)=>f.k==='risk'?v*2:f.b.find(([u])=>v<u)[1];
@@ -336,10 +336,20 @@ const saveDB=()=>{try{localStorage.setItem(DK,JSON.stringify(DB))}catch(e){}};
 const U=()=>UNITS[$('unit').value],fmt=m=>Math.round(m*U()[1])+' '+U()[0],MI=.28/1609.344;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SHAPES=['Wedge','Stovepipe','Drillbit','Bowl','Other'];
+const DOD=[
+{l:'Light damage — a few shingles or branches down',m:65},
+{l:'Roof covering starts peeling or tearing off',m:85},
+{l:'Windows and glass doors shatter',m:100},
+{l:'Structure shifts on its foundation or piers',m:118},
+{l:'Roof partially lifts or cracks badly',m:138},
+{l:'Structure rolls, shifts far, or partly collapses',m:160},
+{l:'Walls or frame fail — major structural loss',m:185},
+{l:'Total loss — structure destroyed, debris scattered',m:215}];
+TIPS.dod='Pick the worst damage you actually saw, if any. No exact speed logged? This fills one in for you. Got both? It blends your speed with the damage for a more accurate number.';
 const pct=p=>p<.01?'<1%':Math.round(p*100)+'%';
 const chRows=ch=>ch.map(([t,p])=>`<div class="bar hv"><span>${fmt(t)}+</span><span class="t"><i style="width:${Math.max(2,p*100)}%"></i></span><b>${pct(p)}</b></div>`).join('');
-const oLine=o=>`${o.mph!=null?fmt(o.mph):'—'} · ${(o.studs*MI).toFixed(2)} mi · width ${o.width??'—'} · ${o.shape||'no shape'}`;
-const oRead=o=>`CAPE ${o.v.cape} · shear ${o.v.shear} · dew ${o.v.dew} · lapse ${o.v.lapse} · RH ${o.v.rh} · risk ${o.v.risk}`;
+const oLine=o=>`${o.mph!=null?fmt(o.mph):'—'} · ${(o.studs*MI).toFixed(2)} mi · width ${o.width??'—'} · ${o.shape||'no shape'}${o.dod!=null?` · DOD ${o.dod+1}`:''}`;
+const oRead=o=>`CAPE ${o.v.cape} · shear ${o.v.shear} · dew ${o.v.dew} · lapse ${o.v.lapse} · RH ${o.v.rh} · risk ${o.v.risk}${o.dod!=null?` · Damage: ${DOD[o.dod].l} (~${fmt(DOD[o.dod].m)} implied)`:''}`;
 const stat=(a,b)=>`<div class="stat"><small>${a}</small><div>${b}</div></div>`;
 const speeds=a=>a.filter(o=>o.mph!=null).map(o=>o.mph);
 function rCalib(){const sp=speeds(DB.obs);
@@ -348,13 +358,17 @@ $('p-calib').innerHTML=`<div class="stats">${stat('AVERAGE WIND',sp.length?fmt(m
 <div><label>Speed (${U()[0]}) · optional</label><input id="o-sp" class="hv" type="number" inputmode="decimal" min="0"></div>
 <div><label>Length (studs) · required</label><input id="o-len" class="hv" type="number" inputmode="decimal" min="0"></div>
 <div><label>Width · optional</label><input id="o-w" class="hv" type="number" inputmode="decimal" min="0"></div>
-<div><label>Shape · optional</label><select id="o-sh" class="hv"><option value="">—</option>${SHAPES.map(s=>`<option>${s}</option>`).join('')}</select></div></div>
+<div><label>Shape · optional</label><select id="o-sh" class="hv"><option value="">—</option>${SHAPES.map(s=>`<option>${s}</option>`).join('')}</select></div>
+<div class="wide"><label>Damage report (optional) <button type="button" class="tip" data-tip="dod" aria-label="What is a damage report?">?</button></label><select id="o-dod" class="hv"><option value="">— no damage logged —</option>${DOD.map((d,i)=>`<option value="${i}">DOD ${i+1} — ${d.l}</option>`).join('')}</select></div></div>
 <div class="row"><button class="hv" id="o-add">+ Add Tornado</button><button class="alt hv" id="o-day">Save day</button></div><div class="err" id="o-err"></div></section>
 <section class="card"><h2>Day ${DB.days.length+1} observations</h2>${DB.obs.length?DB.obs.map((o,i)=>`<div class="item"><div>Tornado #${i+1} · ${oLine(o)}<small>${oRead(o)}</small></div><button class="x hv" data-i="${i}">Delete</button></div>`).reverse().join(''):'<p class="sub">No observations yet. Add your first tornado.</p>'}
 <div class="row"><button class="alt hv" id="o-reset">Reset calibration</button></div></section></div>`;
 $('o-add').onclick=()=>{const e=$('o-err');try{const v=readIn().v,len=+$('o-len').value;if($('o-len').value===''||!(len>0))throw'Tornado length is required.';
 const s=$('o-sp').value,w=$('o-w').value;if(s!==''&&!(+s>=0))throw'Speed must be a number.';
-DB.obs.push({mph:s===''?null:+s/U()[1],studs:len,width:w===''?null:+w,shape:$('o-sh').value||null,v,orig:compute(v,null).orig,at:new Date().toISOString()});saveDB();sfx.done();rCalib()}catch(x){e.textContent=typeof x==='string'?x:'Fix the Analyzer readings first.';sfx.bad()}};
+const dodSel=$('o-dod').value,dodIdx=dodSel===''?null:+dodSel,manualMph=s===''?null:+s/U()[1];
+let mph=manualMph;
+if(dodIdx!=null){const dodMph=DOD[dodIdx].m;mph=manualMph!=null?Math.round((manualMph+dodMph)/2):dodMph}
+DB.obs.push({mph,studs:len,width:w===''?null:+w,shape:$('o-sh').value||null,dod:dodIdx,v,orig:compute(v,null).orig,at:new Date().toISOString()});saveDB();sfx.done();rCalib()}catch(x){e.textContent=typeof x==='string'?x:'Fix the Analyzer readings first.';sfx.bad()}};
 $('o-day').onclick=()=>{if(!DB.obs.length&&!confirm('No observations today. Save an empty day?'))return;DB.days.push({at:new Date().toISOString(),obs:DB.obs});DB.obs=[];saveDB();sfx.done();rCalib()};
 $('o-reset').onclick=()=>{if(confirm('Delete ALL observations and saved days? This cannot be undone.')){DB={obs:[],days:[]};saveDB();sfx.bad();rCalib()}};
 document.querySelectorAll('#p-calib .x').forEach(b=>b.onclick=()=>{DB.obs.splice(+b.dataset.i,1);saveDB();sfx.click();rCalib()});bindHover()}
@@ -376,9 +390,27 @@ const upd=()=>{const r=compute(rd(),null),d=Math.round((r.head-base)*U()[1]);$('
 F.forEach(f=>$('w-'+f.k).addEventListener('input',()=>{upd();sfx.tick()}));
 $('w-use').onclick=()=>{const v=rd();F.forEach(f=>$(f.k).value=v[f.k]);show('home',true);analyze(true)};
 $('w-reset').onclick=()=>{F.forEach(f=>{$('w-'+f.k).value=cl(f.k);fillRange($('w-'+f.k))});upd();sfx.click()};upd();wireRanges()}
-const PAGES=['home','calib','saves','acc','whatif','settings','credits'];
+/* ---------- shelter reference data (from the community-reported structure ratings) ---------- */
+const SHELTERS=[
+{name:'Community Shelter',code:'ABV-G M.03.1',stats:{Signage:290,Door:300,Walls:310,Structure:315}},
+{name:'Personal Shelter',code:'ABV-G M.01.1',stats:{Door:270,Roof:null,Walls:290,Structure:300},note:'Listed around 300+, but reported as unreliable — one chaser had this shelter ripped out below that number.'},
+{name:'Family Shelter — Variant 1',code:'ABV-G M.02.3',stats:{Door:280,Roof:265,Walls:280,Structure:285}},
+{name:'Family Shelter — Variant 2',code:'ABV-G M.02.2',stats:{Door:265,Roof:275,Walls:280,Structure:285}},
+{name:"Nubbo's Home Shelter",code:null,stats:{Door:335,Roof:340,'Walls / Structure':350}},
+{name:'Vortex Garage Shelter',code:null,stats:{Door:250,Roof:null,'Walls / Structure':null,Structure:330}},
+{name:'Del Zorros Freezer',code:null,stats:{Door:195,'Roof / Walls':200,Structure:215}}
+];
+const NO_DATA=['Store 1','Store 2','Store 3','Store 4','Warehouse','Gas Stations','Water Tower','Silo 1','Silo 2','Bridge','Barn','National Weather Service Building','Siren','Wind Turbine','Power Pole'];
+function rShelters(){$('p-shelters').innerHTML=`<p class="sub" style="margin-bottom:12px">Community-reported failure points for in-game structures, in MPH. Real-world construction varies run to run — treat these as estimates, not guarantees.</p>
+<div class="grid">${SHELTERS.map(s=>`<section class="card"><h2>${s.name}${s.code?` <small>${s.code}</small>`:''}</h2>
+${Object.entries(s.stats).map(([k,v])=>`<div class="item"><div>${k}</div><b>${v!=null?v+' MPH':'N/A'}</b></div>`).join('')}
+${s.note?`<p class="note">${s.note}</p>`:''}</section>`).join('')}
+<section class="card"><h2>Other structures</h2><p class="sub" style="margin-bottom:10px">Mentioned in the community notes, but no MPH ratings reported yet.</p>
+${NO_DATA.map(n=>`<div class="item"><div>${n}</div><b>N/A</b></div>`).join('')}</section>
+</div>`;bindHover()}
+const PAGES=['home','calib','saves','acc','whatif','settings','credits','shelters'];
 function show(p,snd){if(!PAGES.includes(p))p='home';PAGES.forEach(n=>$('p-'+n).hidden=n!==p);document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
-({calib:rCalib,saves:rSaves,acc:rAcc,whatif:rWhat}[p]||(()=>{}))();if(snd)sfx.click();const s=$('p-'+p);s.classList.remove('fade');void s.offsetWidth;s.classList.add('fade');if(location.hash.slice(1)!==p)history.replaceState(null,'','#'+p);scrollTo(0,0)}
+({calib:rCalib,saves:rSaves,acc:rAcc,whatif:rWhat,shelters:rShelters}[p]||(()=>{}))();if(snd)sfx.click();const s=$('p-'+p);s.classList.remove('fade');void s.offsetWidth;s.classList.add('fade');if(location.hash.slice(1)!==p)history.replaceState(null,'','#'+p);scrollTo(0,0)}
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.p,true));
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 
@@ -411,6 +443,7 @@ const TUT=[
  ['Accuracy','See how well the underlying model predicts storms it has never seen before, compared with just guessing the average — an honest look at how good it really is.'],
  ['What-if','Drag the sliders to see how changing one reading shifts the estimate, without touching your real Analyzer inputs. "Use in Analyzer" copies the sliders over for real.'],
  ['Settings','Control the lobby music and sound effects, mute everything, or replay this tutorial anytime from here.'],
+ ['Shelters','A reference page of community-reported shelter ratings — door, roof, walls, and structure failure points in MPH, so you know what might not hold up.'],
  ["You're set","That covers everything. Hit Let's go to start chasing."]
 ];
 let tutStep=0;
