@@ -370,10 +370,11 @@ html.frozen *,html.frozen *::before,html.frozen *::after{animation-play-state:pa
  </div>
  <p class="note">Lobby music plays from lobby.mp3, and Holiday music (if toggled on) plays from holiday.mp3 — both need to sit next to index.html. Browsers only allow sound after you tap or click once.</p><p class="note" id="mstat" style="color:var(--bad)"></p>
  <div class="row"><button class="alt hv" id="replayTut">Replay tutorial</button></div>
-</section><div class="card" style="margin-top:16px"><h2>About</h2><p class="note" style="margin:0">Probe Predict web v1.6.7. A custom game comparison tool, not an official Helicity formula or a real forecast. An account is required to use the site. Saved days are stored privately online; public profiles show summary stats only.</p></div></main>
+</section><div class="card" style="margin-top:16px"><h2>About</h2><p class="note" style="margin:0">Probe Predict web v1.6.8. A custom game comparison tool, not an official Helicity formula or a real forecast. An account is required to use the site. Saved days are stored privately online; public profiles show summary stats only.</p></div></main>
 <main id="p-credits" class="page" hidden><div class="grid">
 <section class="card"><h2>Changelog</h2>
-<details open><summary>v1.6.7</summary><p class="note">Saved Days now lets you edit or delete one day at a time, including individual tornado records and readings, without clearing other days.</p></details>
+<details open><summary>v1.6.8</summary><p class="note">Leaderboard summaries now recalculate from your saved days after edits and deletions, so best speed, biggest width, and longest track stay in sync.</p></details>
+<details><summary>v1.6.7</summary><p class="note">Saved Days now lets you edit or delete one day at a time, including individual tornado records and readings, without clearing other days.</p></details>
 <details><summary>v1.6.6</summary><p class="note">Profile editor upgraded with photo uploads, automatic square cropping and compression, a clearer bio editor and preview, and blue-to-purple profile styling across the leaderboard.</p></details>
 <details><summary>v1.6.1</summary><p class="note">Added this changelog.</p></details>
 <details><summary>v1.6.0</summary><p class="note">Profiles can now set an avatar and bio. Tutorial updated to match. Calibration's damage-report speed estimates lowered about 5%. Removed the GTG scan field from the Analyzer; added a DOW scan field to Calibration instead, which blends with your logged speed and damage report. Fixed a bug where a missing profile column could break the whole profile page instead of just hiding the bio/avatar.</p></details>
@@ -660,13 +661,36 @@ function readSavedDayEditor(dayIndex){
   return {...original,mph,studs,width:optional(field('width'),'width'),shape,dod,dow,v,orig:compute(v,null).orig};
  });
 }
+// Rebuild the public leaderboard summary from every saved tornado, rather than
+// keeping an old maximum after a saved day is edited or deleted.
+async function syncLeaderboardStatsFromSavedDays(){
+ if(!currentUser||!sb)return{ok:true};
+ const all=(DB.days||[]).flatMap(day=>Array.isArray(day.obs)?day.obs:[]);
+ const maxOf=values=>{const nums=values.map(Number).filter(n=>Number.isFinite(n)&&n>=0);return nums.length?Math.max(...nums):null};
+ const summary={
+  best_speed:maxOf(all.filter(o=>o.mph!=null).map(o=>o.mph)),
+  biggest_width:maxOf(all.filter(o=>o.width!=null).map(o=>o.width)),
+  longest_length:maxOf(all.filter(o=>o.studs!=null).map(o=>o.studs))
+ };
+ const fields='id,best_speed,biggest_width,longest_length';
+ const {data,error}=await sb.from('leaderboard').update(summary).eq('id',currentUser.id).select(fields).maybeSingle();
+ if(!error&&data)return{ok:true};
+ // A database trigger may already have refreshed the row even when client-side
+ // UPDATE is not allowed. Verify before showing a warning.
+ const check=await sb.from('leaderboard').select(fields).eq('id',currentUser.id).maybeSingle();
+ if(!check.error&&check.data){
+  const same=(a,b)=>(a==null&&b==null)||(a!=null&&b!=null&&Number(a)===Number(b));
+  if(same(check.data.best_speed,summary.best_speed)&&same(check.data.biggest_width,summary.biggest_width)&&same(check.data.longest_length,summary.longest_length))return{ok:true};
+ }
+ return{ok:false,message:`Saved your days, but the leaderboard summary could not be refreshed${error?.message?': '+error.message:''}. Run the leaderboard-sync.sql setup once in your Supabase SQL Editor.`};
+}
 async function persistSavedDayEdit(dayIndex,observations){
  const day=DB.days[dayIndex];if(!day)throw'Could not find this saved day.';
  if(currentUser&&sb){
   // Prefer an in-place update. If the table has no UPDATE policy, use the same save
   // RPC as normal saves, then remove only the old row after the replacement exists.
   const direct=await sb.from('tornado_days').update({observations}).eq('user_id',currentUser.id).eq('saved_at',day.at).select('saved_at');
-  if(!direct.error&&direct.data?.length){await loadCloudDays();return}
+  if(!direct.error&&direct.data?.length){await loadCloudDays();return await syncLeaderboardStatsFromSavedDays()}
   const oldTimes=new Set(DB.days.map(d=>d.at));
   const {error:saveError}=await sb.rpc('save_tornado_day',{p_observations:observations});
   if(saveError)throw direct.error?`Could not update this day: ${direct.error.message}`:`Could not save the edited day: ${saveError.message}`;
@@ -676,11 +700,13 @@ async function persistSavedDayEdit(dayIndex,observations){
   const removed=await sb.from('tornado_days').delete().eq('user_id',currentUser.id).eq('saved_at',day.at);
   if(removed.error){await sb.from('tornado_days').delete().eq('user_id',currentUser.id).eq('saved_at',replacement.at);await loadCloudDays();throw`Could not replace the original day: ${removed.error.message}`}
   await loadCloudDays();
+  return await syncLeaderboardStatsFromSavedDays();
  }else{
   DB.days[dayIndex].obs=observations;guestDays=DB.days.slice();saveDB();
+  return{ok:true};
  }
 }
-function rSaves(){$('p-saves').innerHTML=`<div class="card"><h2>Saved days</h2><p class="sub">Open a day to review it, or edit its readings and tornado records.</p>${DB.days.length?DB.days.map((d,i)=>{const s=speeds(d.obs);return`<section class="saved-day-card">
+function rSaves(){$('p-saves').innerHTML=`<div class="card"><h2>Saved days</h2><p class="sub">Open a day to review it, or edit its readings and tornado records. Leaderboard totals recalculate from your saved days.</p>${DB.days.length?DB.days.map((d,i)=>{const s=speeds(d.obs);return`<section class="saved-day-card">
  <div class="saved-day-header"><details class="saved-day-details"><summary>Day ${i+1} · ${String(d.at||'').slice(0,10)} · ${d.obs.length} tornadoes${s.length?` · avg ${fmt(mean(s))} · max ${fmt(Math.max(...s))}`:''}</summary>${d.obs.map((o,j)=>`<div class="item"><div>#${j+1} ${oLine(o)}<small>${oRead(o)}</small></div></div>`).join('')||'<p class="sub">No tornadoes saved for this day.</p>'}</details>
  <div class="saved-day-actions"><button type="button" class="alt hv" data-edit-day="${i}">Edit</button><button type="button" class="x hv" data-delete-day="${i}">Delete</button></div></div>
  <div class="saved-day-editor" id="day-editor-${i}" hidden><p class="sub">Changes here apply only to this saved day. Remove any tornado entries you no longer want, then save.</p>${d.obs.map((o,j)=>savedDayEditRow(i,j,o)).join('')||'<p class="sub">This day has no tornado records to edit.</p>'}
@@ -688,12 +714,12 @@ function rSaves(){$('p-saves').innerHTML=`<div class="card"><h2>Saved days</h2><
  </section>`}).join(''):'<p class="sub">No saved days yet. Add tornadoes, then press Save day in Calibration.</p>'}
 <div class="row"><button class="hv" id="s-copy">Copy report</button><button class="alt hv" id="s-wipe">Wipe all saves</button></div><div class="err" id="s-msg"></div></div>`;
 $('s-copy').onclick=()=>{sfx.click();navigator.clipboard.writeText(report()).then(()=>{$('s-msg').textContent='Report copied.'},()=>{$('s-msg').textContent='Could not copy.'})};
-$('s-wipe').onclick=async()=>{if(confirm('Delete all saved days?')){if(currentUser&&sb){const {error}=await sb.from('tornado_days').delete().eq('user_id',currentUser.id);if(error){$('s-msg').textContent='Could not delete: '+error.message;return}DB.days=[];}else{DB.days=[];guestDays=[];saveDB();}sfx.bad();rSaves()}};
+$('s-wipe').onclick=async()=>{if(confirm('Delete all saved days?')){let sync={ok:true};if(currentUser&&sb){const {error}=await sb.from('tornado_days').delete().eq('user_id',currentUser.id);if(error){$('s-msg').textContent='Could not delete: '+error.message;return}DB.days=[];sync=await syncLeaderboardStatsFromSavedDays();}else{DB.days=[];guestDays=[];saveDB();}sfx.bad();rSaves();if(!sync.ok)$('s-msg').textContent=sync.message}};
 document.querySelectorAll('[data-edit-day]').forEach(btn=>btn.onclick=()=>{const panel=$(`day-editor-${btn.dataset.editDay}`);panel.hidden=!panel.hidden;sfx.click()});
 document.querySelectorAll('[data-cancel-day]').forEach(btn=>btn.onclick=()=>{rSaves();sfx.click()});
 document.querySelectorAll('.day-remove-tornado').forEach(btn=>btn.onclick=()=>{btn.closest('.day-edit-tornado').remove();sfx.click()});
-document.querySelectorAll('[data-save-day]').forEach(btn=>btn.onclick=async()=>{const i=Number(btn.dataset.saveDay),msg=$(`day-edit-msg-${i}`);btn.disabled=true;btn.textContent='Saving…';msg.textContent='';try{const observations=readSavedDayEditor(i);await persistSavedDayEdit(i,observations);sfx.done();rSaves()}catch(error){msg.textContent=typeof error==='string'?error:(error?.message||'Could not save changes.');sfx.bad();btn.disabled=false;btn.textContent='Save changes'}});
-document.querySelectorAll('[data-delete-day]').forEach(btn=>btn.onclick=async()=>{const i=Number(btn.dataset.deleteDay),day=DB.days[i];if(!day||!confirm(`Delete Day ${i+1} (${String(day.at||'').slice(0,10)}) and all of its tornado records? This cannot be undone.`))return;btn.disabled=true;btn.textContent='Deleting…';if(currentUser&&sb){const {error}=await sb.from('tornado_days').delete().eq('user_id',currentUser.id).eq('saved_at',day.at);if(error){$('s-msg').textContent='Could not delete this day: '+error.message;btn.disabled=false;btn.textContent='Delete';return}await loadCloudDays()}else{DB.days.splice(i,1);guestDays=DB.days.slice();saveDB()}sfx.bad();rSaves()});
+document.querySelectorAll('[data-save-day]').forEach(btn=>btn.onclick=async()=>{const i=Number(btn.dataset.saveDay),msg=$(`day-edit-msg-${i}`);btn.disabled=true;btn.textContent='Saving…';msg.textContent='';try{const observations=readSavedDayEditor(i);const sync=await persistSavedDayEdit(i,observations);sfx.done();rSaves();if(sync&&!sync.ok)$('s-msg').textContent=sync.message}catch(error){msg.textContent=typeof error==='string'?error:(error?.message||'Could not save changes.');sfx.bad();btn.disabled=false;btn.textContent='Save changes'}});
+document.querySelectorAll('[data-delete-day]').forEach(btn=>btn.onclick=async()=>{const i=Number(btn.dataset.deleteDay),day=DB.days[i];if(!day||!confirm(`Delete Day ${i+1} (${String(day.at||'').slice(0,10)}) and all of its tornado records? This cannot be undone.`))return;btn.disabled=true;btn.textContent='Deleting…';if(currentUser&&sb){const {error}=await sb.from('tornado_days').delete().eq('user_id',currentUser.id).eq('saved_at',day.at);if(error){$('s-msg').textContent='Could not delete this day: '+error.message;btn.disabled=false;btn.textContent='Delete';return}await loadCloudDays()}else{DB.days.splice(i,1);guestDays=DB.days.slice();saveDB()}const sync=await syncLeaderboardStatsFromSavedDays();sfx.bad();rSaves();if(!sync.ok)$('s-msg').textContent=sync.message});
 bindHover()}
 const pred=(f,c,s,g)=>{const x=Math.min(Math.max(sx(c,s),f.xmin),f.xmax);let p=f.w[0]+f.w[1]*x;if(f.w.length>2&&g!=null)p+=f.w[2]*Math.min(Math.max((g-GM)/GS,-3),3);return p};
 function cv(g){const e=[],b=[];for(let k=0;k<10;k++){const tr=DATA.filter((_,i)=>i%10!==k),te=DATA.filter((_,i)=>i%10===k),ft=fitRows(tr,g),mp=mean(tr.map(r=>r[2]));te.forEach(r=>{e.push(r[2]-pred(ft,r[0],r[1],g?r[3]:null));b.push(r[2]-mp)})}const rm=a=>Math.sqrt(mean(a.map(x=>x*x)));return[rm(e),rm(b)]}
@@ -776,7 +802,7 @@ $('avatar-file').onchange=async()=>{const file=$('avatar-file').files?.[0];if(!f
 el.querySelectorAll('.avatar-opt').forEach(b=>b.onclick=()=>{chosenAvatar=b.dataset.a;updateAvatarButtons();$('avatar-upload-status').textContent='Icon selected. Press Save profile to publish it.';$('avatar-upload-status').style.color='var(--dim)';updateProfilePreview();sfx.click()});
 $('profile-bio').addEventListener('input',updateProfilePreview);
 $('profile-save').onclick=async()=>{const btn=$('profile-save'),msg=$('profile-msg');btn.disabled=true;msg.textContent='Saving...';const {error}=await sb.from('profiles').update({bio:$('profile-bio').value.slice(0,160),avatar:chosenAvatar}).eq('id',currentUser.id);btn.disabled=false;msg.textContent=error?error.message:'Profile saved!';if(!error){msg.style.color='#8ce5b7'}else{msg.style.color='var(--bad)'}};
-$('account-refresh').onclick=async()=>{await loadCloudDays();rAccount();};$('account-out').onclick=async()=>{const {error}=await sb.auth.signOut();if(error)authNote(error.message);};
+$('account-refresh').onclick=async()=>{await loadCloudDays();const sync=await syncLeaderboardStatsFromSavedDays();await rAccount();if(!sync.ok)authNote(sync.message);else authNote('Saved-day and leaderboard stats refreshed.');};$('account-out').onclick=async()=>{const {error}=await sb.auth.signOut();if(error)authNote(error.message);};
 if(isAdmin)$('mod-lookup').onclick=async()=>{const uname=$('mod-user').value.trim(),res=$('mod-result');if(!uname){res.textContent='Enter a username.';return}
 const {data:u,error}=await sb.from('leaderboard').select('id,username').eq('username',uname).maybeSingle();
 if(error||!u){res.innerHTML=`<p class="err">${error?esc(error.message):'No player found with that username.'}</p>`;return}
