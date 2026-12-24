@@ -234,6 +234,36 @@ html.frozen *,html.frozen *::before,html.frozen *::after{animation-play-state:pa
 
 
 
+/* Roblox identity and owner profile styling */
+.profile-name-line,.leader-name-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+.owner-tag{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border:2px solid #8f6b20;border-radius:6px;
+ background:linear-gradient(180deg,#ffe9a2 0%,#e8bd55 100%);color:#2b210d;font-family:var(--head);font-size:.58rem;line-height:1.2;letter-spacing:.035em;
+ box-shadow:2px 2px 0 #000;white-space:nowrap}
+.roblox-mark{display:inline-block;width:14px;height:14px;flex:0 0 14px;vertical-align:middle}
+.roblox-handle{display:inline-flex;align-items:center;gap:5px;color:#b9b4cb;font-family:var(--body);font-size:.73rem;font-weight:600;line-height:1.3;min-width:0;overflow-wrap:anywhere}
+.roblox-handle .roblox-mark{color:#e9e6f1}
+.roblox-input-wrap{display:flex;align-items:center;gap:8px;padding:0 11px;border:2px solid var(--line);border-radius:8px;background:var(--bg);min-height:46px}
+.roblox-input-wrap:focus-within{outline:2px solid #61bfe2;outline-offset:1px}
+.roblox-input-wrap .roblox-mark{width:20px;height:20px;flex-basis:20px;color:var(--ink)}
+.roblox-input-wrap .at{font-size:1rem;font-weight:700;color:var(--dim)}
+.roblox-input-wrap input{border:0!important;outline:0!important;box-shadow:none!important;background:transparent;padding:9px 0;min-height:40px;min-width:0}
+.roblox-help{margin:5px 0 0;color:var(--dim);font-size:.73rem;line-height:1.4}
+.profile-preview.is-owner{border-color:#cda64a;box-shadow:4px 4px 0 #8e6724}
+.profile-preview.is-owner .profile-avatar{border-color:#e8c45c;box-shadow:0 0 0 2px #e8c45c55}
+.public-profile-hero.is-owner{background:linear-gradient(#2b2535,#2b2535) padding-box,linear-gradient(110deg,#ffe39a 0%,#d7aa45 48%,#9c7530 100%) border-box}
+.public-profile-hero.is-owner .profile-avatar{border-color:#e8c45c;box-shadow:0 0 0 2px #e8c45c55}
+.public-profile-name-line{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:4px}
+.public-profile-hero.is-owner .public-profile-name{background:none;-webkit-text-fill-color:#f4d77f;color:#f4d77f}
+.leader-identity{display:flex;flex-direction:column;gap:4px;min-width:0}
+.leaderboard-card .leader-identity{gap:3px}
+.leader-roblox-handle{font-size:.67rem}
+.leader-roblox-handle .roblox-mark{width:12px;height:12px;flex-basis:12px}
+.leaderboard-card .leader-row.player-row.is-owner{background:linear-gradient(#2b2535,#2b2535) padding-box,
+ linear-gradient(105deg,#ffe39a 0%,#d7aa45 48%,#9c7530 100%) border-box;box-shadow:0 0 0 1px #d7aa4555}
+.leaderboard-card .leader-row.player-row.is-owner .player-name-gradient{background:none;-webkit-text-fill-color:#f4d77f;color:#f4d77f}
+.leaderboard-card .leader-row.player-row.is-owner .leader-avatar{border-color:#e8c45c}
+@media(max-width:560px){.owner-tag{font-size:.52rem;padding:2px 6px}.leader-roblox-handle{font-size:.58rem}.roblox-input-wrap{gap:6px}}
+
 /* Saved-day controls and per-day editor */
 .saved-day-card{border-top:2px dashed var(--line);padding:12px 0}
 .saved-day-header{display:flex;align-items:flex-start;gap:12px}
@@ -370,10 +400,11 @@ html.frozen *,html.frozen *::before,html.frozen *::after{animation-play-state:pa
  </div>
  <p class="note">Lobby music plays from lobby.mp3, and Holiday music (if toggled on) plays from holiday.mp3 — both need to sit next to index.html. Browsers only allow sound after you tap or click once.</p><p class="note" id="mstat" style="color:var(--bad)"></p>
  <div class="row"><button class="alt hv" id="replayTut">Replay tutorial</button></div>
-</section><div class="card" style="margin-top:16px"><h2>About</h2><p class="note" style="margin:0">Probe Predict web v1.6.10. A custom game comparison tool, not an official Helicity formula or a real forecast. An account is required to use the site. Saved days are stored privately online; public profiles show summary stats only.</p></div></main>
+</section><div class="card" style="margin-top:16px"><h2>About</h2><p class="note" style="margin:0">Probe Predict web v1.6.11. A custom game comparison tool, not an official Helicity formula or a real forecast. An account is required to use the site. Saved days are stored privately online; public profiles show summary stats only.</p></div></main>
 <main id="p-credits" class="page" hidden><div class="grid">
 <section class="card"><h2>Changelog</h2>
-<details open><summary>v1.6.10</summary><p class="note">Fixed profile saving when the profiles table requires a username. The save request now sends the account username, and the database function uses the registered username as a fallback.</p></details>
+<details open><summary>v1.6.11</summary><p class="note">Added Roblox usernames to player profiles and leaderboard entries, including the Roblox mark and @ handle. Added a distinct owner badge and upgraded owner profile styling.</p></details>
+<details><summary>v1.6.10</summary><p class="note">Fixed profile saving when the profiles table requires a username. The save request now sends the account username, and the database function uses the registered username as a fallback.</p></details>
 <details><summary>v1.6.8</summary><p class="note">Leaderboard summaries now recalculate from your saved days after edits and deletions, so best speed, biggest width, and longest track stay in sync.</p></details>
 <details><summary>v1.6.7</summary><p class="note">Saved Days now lets you edit or delete one day at a time, including individual tornado records and readings, without clearing other days.</p></details>
 <details><summary>v1.6.6</summary><p class="note">Profile editor upgraded with photo uploads, automatic square cropping and compression, a clearer bio editor and preview, and blue-to-purple profile styling across the leaderboard.</p></details>
@@ -777,45 +808,67 @@ if(result.length>220000){canvas.width=192;canvas.height=192;ctx.drawImage(img,(i
 return result;
 }finally{URL.revokeObjectURL(url)}
 }
+/* The existing moderation account is also the trusted site-owner account. */
+const ADMIN_EMAILS=['gregbills6001@gmail.com'];
+function isOwnerAccount(user){
+ const email=String(user?.email||'').toLowerCase();
+ return ADMIN_EMAILS.some(item=>item.toLowerCase()===email);
+}
+function ownerTagMarkup(isOwner){return isOwner?'<span class="owner-tag" title="Probe Predict owner">👑 OWNER</span>':''}
+function robloxMark(){return '<svg class="roblox-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M5.1 0 24 5.1 18.9 24 0 18.9 5.1 0Zm4.5 8.1-1.5 6.3 6.3 1.5 1.5-6.3-6.3-1.5Z"/></svg>'}
+function robloxHandleMarkup(value,extraClass=''){
+ const name=String(value||'').trim().replace(/^@+/, '');
+ return name?`<span class="roblox-handle ${extraClass}">${robloxMark()}<span>@${esc(name)}</span></span>`:'';
+}
+
 async function rAccount(){const el=$('p-account');if(!el)return;
 if(!sb){el.innerHTML='<section class="card"><h2>Account unavailable</h2><p class="sub">The account service did not load. Refresh the page and try again.</p></section>';return}
 if(currentUser){
-const {data:prof}=await sb.from('profiles').select('bio,avatar').eq('id',currentUser.id).maybeSingle();
+let prof=null;let profileRead=await sb.from('profiles').select('bio,avatar,roblox_username,is_owner').eq('id',currentUser.id).maybeSingle();
+if(profileRead.error){profileRead=await sb.from('profiles').select('bio,avatar').eq('id',currentUser.id).maybeSingle();}
+prof=profileRead.data||null;
 const {data:playerRow}=await sb.from('leaderboard').select('username').eq('id',currentUser.id).maybeSingle();
-const bio=prof?.bio||'',avatar=prof?.avatar||AVATARS[0],accountUsername=String(playerRow?.username||currentUser.user_metadata?.username||'').trim(),displayName=accountUsername||'Your username';
+const bio=prof?.bio||'',avatar=prof?.avatar||AVATARS[0],robloxUsername=String(prof?.roblox_username||'').trim(),accountUsername=String(playerRow?.username||currentUser.user_metadata?.username||'').trim(),displayName=accountUsername||'Your username';
+const isOwner=!!prof?.is_owner||isOwnerAccount(currentUser);
 const isAdmin=ADMIN_EMAILS.some(email=>email.toLowerCase()===String(currentUser.email||'').toLowerCase());
 el.innerHTML=`<div class="grid"><section class="card"><h2>Your account</h2><p class="sub">Signed in as <b>${esc(currentUser.email||'')}</b></p><div class="stats">${stat('SAVED DAYS',DB.days.length)}${stat('ACCOUNT','Connected')}</div><div class="row"><button class="hv" id="account-refresh">Refresh stats</button><button class="alt hv" id="account-out">Log out</button></div><div class="auth-msg" id="account-msg"></div><p class="note">Your saved day logs are private to your account. Your username and summary stats can appear on the public leaderboard.</p></section>
 <section class="card profile-editor-card"><h2>Your profile</h2><p class="sub">Your photo and bio show on the leaderboard and your player page.</p>
-<div class="profile-preview" id="profile-preview">${profileAvatar(avatar)}<div style="min-width:0"><div class="profile-preview-name" id="profile-name-preview">${esc(displayName)}</div><div class="profile-preview-tag">Profile preview</div></div></div>
+<div class="profile-preview${isOwner?' is-owner':''}" id="profile-preview">${profileAvatar(avatar)}<div style="min-width:0;flex:1"><div class="profile-name-line"><div class="profile-preview-name" id="profile-name-preview">${esc(displayName)}</div>${ownerTagMarkup(isOwner)}</div><div class="profile-preview-tag">${isOwner?'PROBE PREDICT OWNER':'Profile preview'}</div><div id="profile-roblox-preview">${robloxHandleMarkup(robloxUsername)}</div></div></div>
 <div class="profile-section-label"><span>Profile picture</span><small>Upload a photo or choose an icon</small></div>
 <div class="avatar-upload-row"><button type="button" class="avatar-upload-btn" id="avatar-upload-btn">Upload a photo</button><input type="file" id="avatar-file" accept="image/*"><span id="avatar-upload-status" aria-live="polite">Your photo will appear in the preview.</span></div>
 <p class="avatar-upload-note">Images are cropped square and compressed automatically. Up to 10 MB.</p>
 <div class="avatar-grid" id="avatar-pick">${AVATARS.map(a=>`<button type="button" class="avatar-opt${a===avatar?' on':''}" data-a="${a}" aria-label="Choose ${a} avatar" aria-pressed="${a===avatar?'true':'false'}">${a}</button>`).join('')}</div>
+<div class="profile-section-label"><span>Roblox username</span><small>Optional · 3–20 characters</small></div>
+<div class="roblox-input-wrap">${robloxMark()}<span class="at">@</span><input id="profile-roblox" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="YourRobloxName" value="${esc(robloxUsername)}" aria-label="Roblox username"></div>
+<p class="roblox-help">Enter your Roblox username without the @. It will be shown on your public profile and leaderboard.</p>
 <div class="profile-section-label"><span>Bio</span><small>160 characters max</small></div>
 <div class="bio-editor-wrap"><textarea id="profile-bio" maxlength="160" rows="4" placeholder="Storm chaser, probe user, and weather nerd...">${esc(bio)}</textarea><div class="bio-footer"><span>Visible to other players</span><span id="bio-count">${bio.length}/160</span></div></div>
 <div class="row profile-save-row"><button class="hv" id="profile-save">Save profile</button><span class="auth-msg" id="profile-msg"></span></div></section>
 ${isAdmin?`<section class="card"><h2>Moderation</h2><p class="sub">Look up a player by username to ban or unban their account.</p><div class="row"><input id="mod-user" placeholder="Username" style="flex:1"><button class="hv" id="mod-lookup">Look up</button></div><div id="mod-result"></div></section>`:''}</div>`;
 let chosenAvatar=avatar;
 const updateAvatarButtons=()=>{el.querySelectorAll('.avatar-opt').forEach(b=>{const active=b.dataset.a===chosenAvatar;b.classList.toggle('on',active);b.setAttribute('aria-pressed',active?'true':'false')})};
-const updateProfilePreview=()=>{const preview=$('profile-preview');const old=preview.querySelector('.profile-avatar');if(old)old.outerHTML=profileAvatar(chosenAvatar);const value=$('profile-bio').value.slice(0,160);$('bio-count').textContent=`${value.length}/160`};
+const updateProfilePreview=()=>{const preview=$('profile-preview');const old=preview.querySelector('.profile-avatar');if(old)old.outerHTML=profileAvatar(chosenAvatar);const value=$('profile-bio').value.slice(0,160);$('bio-count').textContent=`${value.length}/160`;const handle=$('profile-roblox').value.trim().replace(/^@+/, '');$('profile-roblox-preview').innerHTML=robloxHandleMarkup(handle)};
 $('avatar-upload-btn').onclick=()=>$('avatar-file').click();
 $('avatar-file').onchange=async()=>{const file=$('avatar-file').files?.[0];if(!file)return;const btn=$('avatar-upload-btn'),status=$('avatar-upload-status');btn.disabled=true;status.textContent='Preparing your photo...';try{chosenAvatar=await makeProfileAvatar(file);updateAvatarButtons();updateProfilePreview();status.textContent='Photo ready. Press Save profile to publish it.';sfx.click()}catch(error){status.textContent=error.message||'Could not use that photo.';status.style.color='var(--bad)'}finally{btn.disabled=false;$('avatar-file').value=''}};
 el.querySelectorAll('.avatar-opt').forEach(b=>b.onclick=()=>{chosenAvatar=b.dataset.a;updateAvatarButtons();$('avatar-upload-status').textContent='Icon selected. Press Save profile to publish it.';$('avatar-upload-status').style.color='var(--dim)';updateProfilePreview();sfx.click()});
 $('profile-bio').addEventListener('input',updateProfilePreview);
+$('profile-roblox').addEventListener('input',updateProfilePreview);
 $('profile-save').onclick=async()=>{
  const btn=$('profile-save'),msg=$('profile-msg'),uid=currentUser?.id;
  if(!uid){msg.textContent='Your session expired. Log in again before saving.';msg.style.color='var(--bad)';return}
  btn.disabled=true;msg.textContent='Saving to your account...';msg.style.color='var(--dim)';
  try{
   const bio=$('profile-bio').value.slice(0,160);
-  const {data,error}=await sb.rpc('save_profile',{p_username:accountUsername,p_bio:bio,p_avatar:chosenAvatar});
+  const robloxUsername=$('profile-roblox').value.trim().replace(/^@+/, '');
+  if(robloxUsername&&!/^[A-Za-z0-9_]{3,20}$/.test(robloxUsername))throw new Error('Roblox username must be 3–20 characters and use only letters, numbers, or underscores.');
+  const {data,error}=await sb.rpc('save_profile',{p_username:accountUsername,p_bio:bio,p_avatar:chosenAvatar,p_roblox_username:robloxUsername||null});
   if(error)throw error;
   if(String(data)!==String(uid))throw new Error('The server did not confirm that this profile was saved.');
   msg.textContent='Profile saved to your account.';msg.style.color='#8ce5b7';
  }catch(error){
   const detail=error?.message||'Unknown database error.';
   msg.textContent=/save_profile|function.*not found|schema cache/i.test(detail)
-   ?'Profile saving is not set up yet. Run save-profile-fix.sql in Supabase SQL Editor, then try again.'
+   ?'Profile saving is not set up yet. Run profile-roblox-owner-update.sql in Supabase SQL Editor, then try again.'
    :'Could not save profile: '+detail;
   msg.style.color='var(--bad)';
  }finally{btn.disabled=false}
@@ -836,8 +889,8 @@ const el=$('p-leaderboard');el.innerHTML='<section class="card"><h2>Global leade
 if(!sb){el.innerHTML='<section class="card"><h2>Leaderboard unavailable</h2></section>';return}
 const {data,error}=await sb.from('leaderboard').select('id,username,best_speed,biggest_width,longest_length').order('best_speed',{ascending:false}).limit(100);
 if(error){el.innerHTML=`<section class="card"><h2>Global leaderboard</h2><p class="err">${esc(error.message)}</p></section>`;return}
-let avatars={};try{const ids=(data||[]).map(u=>u.id).filter(Boolean);if(ids.length){const {data:profs}=await sb.from('profiles').select('id,avatar').in('id',ids);(profs||[]).forEach(p=>{if(p.avatar)avatars[p.id]=p.avatar})}}catch(e){}
-const players=(data||[]).map((u,i)=>{const self=!!currentUser&&u.id===currentUser.id;const pic=avatars[u.id]||AVATARS[0];const seasonClass=i%2===0?'holiday-red':'holiday-green';const rankClass=i===0?'rank-first':i===1?'rank-second':i===2?'rank-third':'';return `<div class="leader-row player-row ${seasonClass}${self?' is-self':''}"><b class="leader-rank ${rankClass}">${i+1}</b><b><span class="profile-link" role="button" tabindex="0" aria-label="View ${esc(u.username)} profile" data-username="${esc(u.username)}">${profileAvatar(pic,'leader-avatar')}<span class="player-name-gradient">${esc(u.username)}${self?' · YOU':''}</span></span></b><span>${u.best_speed?fmt(Number(u.best_speed)):'—'}</span><span>${u.biggest_width||'—'}</span><span>${u.longest_length?`${(Number(u.longest_length)*MI).toFixed(2)} mi`:'—'}</span></div>`}).join('');
+let profileRows={};try{const ids=(data||[]).map(u=>u.id).filter(Boolean);if(ids.length){let profResult=await sb.from('profiles').select('id,avatar,roblox_username,is_owner').in('id',ids);if(profResult.error)profResult=await sb.from('profiles').select('id,avatar').in('id',ids);(profResult.data||[]).forEach(p=>{profileRows[p.id]=p})}}catch(e){}
+const players=(data||[]).map((u,i)=>{const self=!!currentUser&&u.id===currentUser.id;const profile=profileRows[u.id]||{};const pic=profile.avatar||AVATARS[0];const robloxUsername=String(profile.roblox_username||'').trim();const isOwner=!!profile.is_owner;const seasonClass=i%2===0?'holiday-red':'holiday-green';const rankClass=i===0?'rank-first':i===1?'rank-second':i===2?'rank-third':'';return `<div class="leader-row player-row ${seasonClass}${self?' is-self':''}${isOwner?' is-owner':''}"><b class="leader-rank ${rankClass}">${i+1}</b><b><span class="profile-link" role="button" tabindex="0" aria-label="View ${esc(u.username)} profile" data-username="${esc(u.username)}">${profileAvatar(pic,'leader-avatar')}<span class="leader-identity"><span class="leader-name-line"><span class="player-name-gradient">${esc(u.username)}${self?' · YOU':''}</span>${ownerTagMarkup(isOwner)}</span>${robloxHandleMarkup(robloxUsername,'leader-roblox-handle')}</span></span></b><span>${u.best_speed?fmt(Number(u.best_speed)):'—'}</span><span>${u.biggest_width||'—'}</span><span>${u.longest_length?`${(Number(u.longest_length)*MI).toFixed(2)} mi`:'—'}</span></div>`}).join('');
 el.innerHTML=`<section class="card leaderboard-card"><div class="xmas-strip leaderboard-strip" aria-hidden="true"></div><h2>Global leaderboard</h2><p class="sub">Ranked by each player's highest saved tornado speed. These are user-submitted game records, not verified measurements.</p><div class="leader-row head"><span>#</span><span>PLAYER</span><span>BEST SPEED</span><span>WIDTH</span><span>TRACK</span></div>${players||'<p class="sub">No players yet. Create an account and save a day to appear here.</p>'}</section>`;
 el.querySelectorAll('[data-username]').forEach(b=>{const open=()=>{profileUsername=b.dataset.username;show('profile',true)};b.onclick=open;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}});
 }
@@ -845,9 +898,9 @@ async function rPublicProfile(){
 const el=$('p-profile');el.innerHTML='<section class="card"><h2>Player profile</h2><p class="sub">Loading…</p></section>';if(!sb||!profileUsername)return;
 const {data,error}=await sb.from('leaderboard').select('id,username,best_speed,biggest_width,longest_length').eq('username',profileUsername).maybeSingle();
 if(error||!data){el.innerHTML=`<section class="card"><h2>Player not found</h2><p class="sub">That profile could not be loaded.${error?' Error: '+esc(error.message):''}</p><button class="alt hv" id="back-leader">Back to leaderboard</button></section>`;$('back-leader').onclick=()=>show('leaderboard',true);return}
-let bio='',avatar='';try{const {data:p}=await sb.from('profiles').select('bio,avatar').eq('id',data.id).maybeSingle();if(p){bio=p.bio||'';avatar=p.avatar||''}}catch(e){}
+let bio='',avatar='',robloxUsername='',isOwner=false;try{let profileResult=await sb.from('profiles').select('bio,avatar,roblox_username,is_owner').eq('id',data.id).maybeSingle();if(profileResult.error)profileResult=await sb.from('profiles').select('bio,avatar').eq('id',data.id).maybeSingle();const p=profileResult.data;if(p){bio=p.bio||'';avatar=p.avatar||'';robloxUsername=p.roblox_username||'';isOwner=!!p.is_owner}}catch(e){}
 const displayAvatar=avatar||AVATARS[0];
-el.innerHTML=`<section class="card"><div class="public-profile-hero">${profileAvatar(displayAvatar)}<div style="min-width:0"><div class="public-profile-name">${esc(data.username)}</div><div class="profile-preview-tag">PROBE PREDICT PLAYER</div></div></div><div class="public-profile-bio">${bio?esc(bio):'This player has not written a bio yet.'}</div><div class="stats">${stat('BEST TORNADO SPEED',data.best_speed?fmt(Number(data.best_speed)):'—')}${stat('BIGGEST WIDTH',data.biggest_width||'—')}${stat('LONGEST TRACK',data.longest_length?(Number(data.longest_length)*MI).toFixed(2)+' mi':'—')}</div><button class="alt hv" id="back-leader">Back to leaderboard</button></section>`;
+el.innerHTML=`<section class="card"><div class="public-profile-hero${isOwner?' is-owner':''}">${profileAvatar(displayAvatar)}<div style="min-width:0;flex:1"><div class="public-profile-name-line"><div class="public-profile-name">${esc(data.username)}</div>${ownerTagMarkup(isOwner)}</div>${robloxHandleMarkup(robloxUsername)}<div class="profile-preview-tag">${isOwner?'PROBE PREDICT OWNER':'PROBE PREDICT PLAYER'}</div></div></div><div class="public-profile-bio">${bio?esc(bio):'This player has not written a bio yet.'}</div><div class="stats">${stat('BEST TORNADO SPEED',data.best_speed?fmt(Number(data.best_speed)):'—')}${stat('BIGGEST WIDTH',data.biggest_width||'—')}${stat('LONGEST TRACK',data.longest_length?(Number(data.longest_length)*MI).toFixed(2)+' mi':'—')}</div><button class="alt hv" id="back-leader">Back to leaderboard</button></section>`;
 $('back-leader').onclick=()=>show('leaderboard',true);
 }
 /* ---------- account gate: the whole site is locked until signed in ---------- */
@@ -865,8 +918,7 @@ $('gate-login-btn').onclick=async()=>{const email=$('gate-login-email').value.tr
 if(!email||!password){msg.textContent='Enter your email and password.';return}
 $('gate-login-btn').disabled=true;const {error}=await sb.auth.signInWithPassword({email,password});if($('gate-login-btn'))$('gate-login-btn').disabled=false;
 if(error)msg.textContent=authErrorText(error)};}
-/* edit this with the email(s) of whoever should have moderation/ban powers */
-const ADMIN_EMAILS=['gregbills6001@gmail.com'];
+/* Owner and moderation identity are configured above. */
 async function onAuthResolved(){if(currentUser){
 // The app-level flag is needed to immediately block an already-signed-in session.
 // Supabase Auth's dashboard ban is separately reported when the user next tries to sign in.
